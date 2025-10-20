@@ -1,0 +1,38 @@
+services:
+  cabbagemeet:
+    image: registry.mrfriendly.uk/cabbagemeet
+    restart: unless-stopped
+    container_name: cabbagemeet
+    environment:
+    - DATABASE_TYPE=mariadb
+    - MYSQL_HOST=mariadb
+    - MYSQL_PORT=3306
+    - MYSQL_USER=meet
+    - MYSQL_PASSWORD=meet
+    - MYSQL_DATABASE=meet
+    - PUBLIC_URL=http://localhost:8080
+    - PORT=80
+    - VERIFY_SIGNUP_EMAIL_ADDRESS=false
+    ports:
+    - "8080:80"
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
+
+  mariadb:
+    image: mariadb:11.6
+    restart: unless-stopped
+    volumes:
+    - ./data:/var/lib/mysql
+    environment:
+    - MARIADB_USER=meet
+    - MARIADB_PASSWORD=meet
+    - MARIADB_DATABASE=meet
+    - MARIADB_ALLOW_EMPTY_ROOT_PASSWORD=yes
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 10s
+      interval: 10s
+      timeout: 5s
+      retries: 3
