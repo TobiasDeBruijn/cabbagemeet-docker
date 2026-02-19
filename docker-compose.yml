@@ -4,15 +4,19 @@ services:
     restart: unless-stopped
     container_name: cabbagemeet
     environment:
-    - DATABASE_TYPE=mariadb
-    - MYSQL_HOST=mariadb
-    - MYSQL_PORT=3306
-    - MYSQL_USER=meet
-    - MYSQL_PASSWORD=meet
-    - MYSQL_DATABASE=meet
-    - PUBLIC_URL=http://localhost:8080
-    - PORT=80
-    - VERIFY_SIGNUP_EMAIL_ADDRESS=false
+    - "DATABASE_TYPE=mariadb"
+    - "MYSQL_HOST=mariadb"
+    - "MYSQL_PORT=3306"
+    - "MYSQL_USER=meet"
+    - "MYSQL_PASSWORD=meet"
+    - "MYSQL_DATABASE=meet"
+    - "PUBLIC_URL=https://meet.array21.dev"
+    - "PORT=80"
+    - "VERIFY_SIGNUP_EMAIL_ADDRESS=false"
+    - "DELETE_MEETINGS_OLDER_THAN_NUM_DAYS=0"
+    - "SMTP_HOST=smtp-relay.gmail.com"
+    - "SMTP_PORT=587"
+    - "SMTP_FROM=meet@array21.dev"
     ports:
     - "8080:80"
     depends_on:
